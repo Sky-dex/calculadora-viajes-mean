@@ -12,6 +12,11 @@ app.use(cors());
 app.use(morgan('dev'));
 app.use(express.json());
 
+// Ruta base para verificar que el servidor en Vercel está activo
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', service: 'calculadora-viajes-api' });
+});
+
 
 // [GET] Obtener viajes filtrados por UID
 app.get('/api/viajes', async (req, res) => {
@@ -79,10 +84,14 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
     console.log('Conectado a MongoDB Atlas');
-    app.listen(PORT, () => {
-      console.log(`Servidor corriendo en http://localhost:${PORT}`);
-    });
+    if (!process.env.VERCEL) {
+      app.listen(PORT, () => {
+        console.log(`Servidor corriendo en http://localhost:${PORT}`);
+      });
+    }
   })
   .catch((err) => {
     console.error('Error conectando a MongoDB Atlas:', err.message);
   });
+
+export default app;
