@@ -40,3 +40,8 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Backend environment and dependencies
+backend/.env
+backend/.env.local
+backend/node_modules/

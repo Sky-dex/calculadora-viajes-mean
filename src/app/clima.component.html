@@ -1,0 +1,45 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Consulta del Clima para tus Viajes</h2>
+
+  <!-- input de Búsqueda -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Buscar Destino</h5>
+      <div class="row g-2 align-items-center">
+        <div class="col-md-9">
+          <input
+            class="form-control"
+            [(ngModel)]="ciudad"
+            placeholder="Ej. Cali, Bogotá, Madrid..."
+            (keyup.enter)="buscarClima()"
+          />
+        </div>
+        <div class="col-md-3 d-grid">
+          <button class="btn btn-primary" (click)="buscarClima()">Consultar Clima</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- estados de carga y error -->
+  <div *ngIf="cargando" class="text-muted mb-3">Consultando datos meteorológicos...</div>
+  <div *ngIf="!cargando && errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+  <!-- tarjeta con los resultados de la API -->
+  <div class="card shadow-sm" *ngIf="climaData">
+    <div class="card-body d-flex align-items-center">
+      <!-- icono del clima devuelto por la API -->
+      <img [src]="climaData.current.condition.icon" alt="Icono clima" style="width: 80px; height: 80px;" class="me-3">
+      
+      <div>
+        <h4 class="mb-1">{{ climaData.location.name }}, {{ climaData.location.country }}</h4>
+        <p class="mb-1 text-muted">Región: {{ climaData.location.region }}</p>
+        <h3 class="text-primary mb-1">{{ climaData.current.temp_c }} °C</h3>
+        <p class="mb-0"><strong>Condición:</strong> {{ climaData.current.condition.text }}</p>
+        <p class="mb-0 text-muted small">
+          Humedad: {{ climaData.current.humidity }}% | Viento: {{ climaData.current.wind_kph }} km/h
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
