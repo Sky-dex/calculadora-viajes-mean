@@ -22,7 +22,7 @@ export interface Viaje {
 
 @Injectable({ providedIn: 'root' })
 export class ViajesService {
-  private readonly BASE_URL = 'http://localhost:4000/api/viajes';
+  private readonly BASE_URL = 'https://calculadora-viajes-backend.vercel.app/api/viajes';
   private readonly headers = new HttpHeaders({ 'Content-Type': 'application/json' });
 
   constructor(private http: HttpClient, private auth: Auth) {}
